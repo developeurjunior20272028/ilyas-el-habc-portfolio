@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Habachi Ilyas — Étudiant en Développement Digital</title>
+  <meta name="description" content="Portfolio personnel de El Habachi Ilyas, étudiant en Développement Digital au Maroc. Découvrez mes compétences, projets web et certificats." />
+
+  <!-- Google Fonts : Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slateDark: '#0f172a',
+            cardDark: '#1e293b',
+            cyanAccent: '#06b6d4',
+            indigoAccent: '#6366f1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Effet de grille subtile en arrière-plan */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(6, 182, 212, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Animation douce pour le halo lumineux */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.04); }
+    }
+    .animate-glow {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ==================== 1. BARRE DE NAVIGATION STICKY ==================== -->
+  <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-[#0f172a]/85 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo EI. -->
+        <a href="#accueil" class="flex items-center gap-2 group">
+          <span class="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-white">
+            EI<span class="text-cyan-400 group-hover:text-indigo-400 transition-colors">.</span>
+          </span>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#accueil" class="hover:text-cyan-400 transition-colors py-2">Accueil</a>
+          <a href="#apropos" class="hover:text-cyan-400 transition-colors py-2">À propos</a>
+          <a href="#competences" class="hover:text-cyan-400 transition-colors py-2">Compétences</a>
+          <a href="#projets" class="hover:text-cyan-400 transition-colors py-2">Projets</a>
+          <a href="#galerie" class="hover:text-cyan-400 transition-colors py-2">Galerie</a>
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Bouton Menu Mobile -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Ouvrir le menu"
+          class="md:hidden p-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors"
+        >
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Déroulant Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#0f172a]/95 backdrop-blur-lg">
+      <div class="px-4 pt-3 pb-5 space-y-1.5 flex flex-col">
+        <a href="#accueil" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-medium transition-colors">Accueil</a>
+        <a href="#apropos" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-medium transition-colors">À propos</a>
+        <a href="#competences" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-medium transition-colors">Compétences</a>
+        <a href="#projets" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-medium transition-colors">Projets</a>
+        <a href="#galerie" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-medium transition-colors">Galerie</a>
+        <a href="#contact" class="mobile-link mt-2 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-center font-semibold">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. SECTION HERO (ACCUEIL) ==================== -->
+    <section id="accueil" class="relative py-16 sm:py-24 lg:py-28 bg-grid-pattern overflow-hidden">
+      <!-- Halos décoratifs en arrière-plan -->
+      <div class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-72 h-72 sm:w-96 sm:h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+          
+          <!-- Texte de présentation -->
+          <div class="w-full lg:w-3/5 text-center lg:text-left">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-800/90 border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+              <span>Étudiant en Développement Digital</span>
+            </div>
+
+            <!-- Titre Principal -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-5">
+              Bonjour, je suis <br class="hidden sm:block" />
+              <span class="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                El Habachi Ilyas
+              </span>
+            </h1>
+
+            <!-- Bio / Sous-titre -->
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Passionné par la conception d'applications web modernes, performantes et intuitives. Je transforme des idées en solutions digitales concrètes en combinant développement Front-End, Back-End et bases de données.
+            </p>
+
+            <!-- Boutons CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a
+                href="#projets"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2.5"
+              >
+                <i class="fa-solid fa-code"></i>
+                <span>Voir mes projets</span>
+              </a>
+              <a
+                href="#contact"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-slate-100 font-semibold transition-all flex items-center justify-center gap-2.5"
+              >
+                <i class="fa-regular fa-paper-plane text-cyan-400"></i>
+                <span>Me contacter</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cadre Photo de Profil (ilyas.jpeg) -->
+          <div class="w-full lg:w-2/5 flex flex-col items-center">
+            <div class="relative group">
+              <!-- Halo animé derrière la photo -->
+              <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-600 blur-lg opacity-50 group-hover:opacity-75 transition-opacity animate-glow"></div>
+              
+              <!-- Conteneur circulaire -->
+              <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 to-indigo-500 shadow-2xl">
+                <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center relative">
+                  <!-- Image principale : ilyas.jpeg -->
+                  <img
+                    src="ilyas.jpeg"
+                    alt="El Habachi Ilyas"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
+                  />
+
+                  <!-- Fallback propre affiché uniquement si ilyas.jpeg est introuvable -->
+                  <div
+                    id="avatar-fallback"
+                    style="display: none;"
+                    class="w-full h-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 text-center p-4"
+                  >
+                    <div class="w-20 h-20 rounded-full bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center mb-3">
+                      <span class="font-mono text-3xl font-bold text-cyan-400">EI</span>
+                    </div>
+                    <span class="text-sm font-semibold text-white">El Habachi Ilyas</span>
+                    <span class="text-xs text-slate-400 mt-1">Développement Digital</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Badge flottant statut -->
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-slate-900/95 border border-slate-700 shadow-xl flex items-center gap-2 text-xs font-medium text-slate-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>Disponible pour stage / projets</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SECTION À PROPOS DE MOI ==================== -->
+    <section id="apropos" class="py-16 sm:py-24 border-t border-slate-800/70 bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-cyan-400 font-mono text-sm font-semibold uppercase tracking-wider">Présentation</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">À propos de moi</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Colonne Texte -->
+          <div class="lg:col-span-7 space-y-5 text-slate-300 leading-relaxed text-base sm:text-lg">
+            <p>
+              Je m'appelle <strong class="text-white font-semibold">El Habachi Ilyas</strong>, étudiant spécialisé en <strong class="text-cyan-400 font-medium">Développement Digital</strong> au Maroc. Mon parcours est axé sur la maîtrise complète du cycle de vie d'une application : de l'analyse des besoins et la modélisation des données jusqu'au déploiement d'interfaces web réactives.
+            </p>
+            <p>
+              Curieux et rigoureux, j'accorde une importance particulière à la qualité du code, à l'ergonomie utilisateur (UI/UX) et aux bonnes pratiques d'ingénierie logicielle. Chaque projet est pour moi une opportunité d'apprendre de nouvelles technologies et de relever des défis techniques concrets.
+            </p>
+
+            <!-- Points clés -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
+                <i class="fa-solid fa-graduation-cap text-cyan-400 text-lg"></i>
+                <span class="text-sm font-medium text-slate-200">Formation Développement Digital</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
+                <i class="fa-solid fa-layer-group text-indigo-400 text-lg"></i>
+                <span class="text-sm font-medium text-slate-200">Développement Full-Stack Web</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne Cartes Statistiques -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+            <!-- Stat 1 -->
+            <div class="p-6 rounded-2xl bg-slate-800/70 border border-slate-700/80 hover:border-cyan-500/50 transition-all flex items-center gap-5">
+              <div class="w-14 h-14 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-folder-open"></i>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">6+</div>
+                <div class="text-sm text-slate-400 font-medium">Projets réalisés</div>
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="p-6 rounded-2xl bg-slate-800/70 border border-slate-700/80 hover:border-indigo-500/50 transition-all flex items-center gap-5">
+              <div class="w-14 h-14 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">12+</div>
+                <div class="text-sm text-slate-400 font-medium">Technologies maîtrisées</div>
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="p-6 rounded-2xl bg-slate-800/70 border border-slate-700/80 hover:border-cyan-500/50 transition-all flex items-center gap-5">
+              <div class="w-14 h-14 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+                <div class="text-sm text-slate-400 font-medium">Motivation & Engagement</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SECTION MES COMPÉTENCES ==================== -->
+    <section id="competences" class="py-16 sm:py-24 border-t border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-cyan-400 font-mono text-sm font-semibold uppercase tracking-wider">Savoir-faire technique</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Mes Compétences</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Catégorie 1 : Front-End -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-800/60 border border-slate-700/80 hover:border-cyan-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Front-End</h3>
+              </div>
+
+              <!-- Barres de progression -->
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">HTML5 & CSS3</span>
+                    <span class="text-cyan-400 font-mono">95%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: 95%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">Tailwind CSS & Bootstrap</span>
+                    <span class="text-cyan-400 font-mono">90%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: 90%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">JavaScript (ES6+)</span>
+                    <span class="text-cyan-400 font-mono">85%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: 85%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-slate-700/60">
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">HTML5</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">CSS3</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">Tailwind</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">Bootstrap</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">JavaScript</span>
+            </div>
+          </div>
+
+          <!-- Catégorie 2 : Back-End & Bases de Données -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-800/60 border border-slate-700/80 hover:border-indigo-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-database"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Back-End & BDD</h3>
+              </div>
+
+              <!-- Barres de progression -->
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">PHP (POO & MVC)</span>
+                    <span class="text-indigo-400 font-mono">85%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full" style="width: 85%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">Python</span>
+                    <span class="text-indigo-400 font-mono">80%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full" style="width: 80%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">MySQL & Requêtes SQL</span>
+                    <span class="text-indigo-400 font-mono">90%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full" style="width: 90%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-slate-700/60">
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-indigo-300 border border-slate-700">PHP</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-indigo-300 border border-slate-700">Python</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-indigo-300 border border-slate-700">MySQL</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-indigo-300 border border-slate-700">SQL</span>
+            </div>
+          </div>
+
+          <!-- Catégorie 3 : Outils & Méthodes -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-800/60 border border-slate-700/80 hover:border-cyan-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Outils & Méthodes</h3>
+              </div>
+
+              <!-- Barres de progression -->
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">Git & GitHub</span>
+                    <span class="text-cyan-400 font-mono">88%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: 88%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">Modélisation UML & Merise</span>
+                    <span class="text-cyan-400 font-mono">85%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: 85%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-200">VS Code & Déploiement</span>
+                    <span class="text-cyan-400 font-mono">92%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: 92%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-slate-700/60">
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">Git</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">GitHub</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">VS Code</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">UML</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">Merise</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SECTION MES PROJETS ==================== -->
+    <section id="projets" class="py-16 sm:py-24 border-t border-slate-800/70 bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-cyan-400 font-mono text-sm font-semibold uppercase tracking-wider">Réalisations</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Mes Projets</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Projet 1 -->
+          <article class="group rounded-2xl bg-slate-800/70 border border-slate-700/80 hover:border-cyan-500/60 overflow-hidden transition-all flex flex-col justify-between shadow-lg">
+            <div>
+              <!-- Zone Visuelle (SVG par défaut + support optionnel projet1.jpg) -->
+              <div id="proj-img-1" class="relative h-48 w-full bg-gradient-to-br from-slate-900 via-cyan-950/50 to-indigo-950 overflow-hidden flex items-center justify-center border-b border-slate-700/60">
+                <svg class="w-full h-full p-6 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="30" y="20" width="260" height="120" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+                  <rect x="48" y="38" width="90" height="12" rx="6" fill="#06b6d4" fill-opacity="0.8" />
+                  <rect x="48" y="62" width="224" height="18" rx="4" fill="#1e293b" />
+                  <rect x="48" y="88" width="224" height="18" rx="4" fill="#1e293b" />
+                  <rect x="48" y="114" width="140" height="14" rx="4" fill="#6366f1" fill-opacity="0.7" />
+                  <circle cx="262" cy="44" r="6" fill="#10b981" />
+                </svg>
+              </div>
+
+              <!-- Contenu -->
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2.5">
+                  Application Web de Gestion Scolaire
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                  Plateforme complète permettant la gestion des étudiants, des absences, des notes et des emplois du temps avec espace administrateur et enseignant.
+                </p>
+
+                <!-- Stack technique -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">PHP</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">MySQL</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-700/60 text-slate-200">Bootstrap</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-700/60 text-slate-200">JavaScript</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bouton Détails -->
+            <div class="px-6 pb-6">
+              <button
+                type="button"
+                onclick="openProjectModal(0)"
+                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 text-cyan-400 hover:text-white border border-slate-700 hover:border-transparent font-semibold text-sm transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Voir les détails</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 2 -->
+          <article class="group rounded-2xl bg-slate-800/70 border border-slate-700/80 hover:border-indigo-500/60 overflow-hidden transition-all flex flex-col justify-between shadow-lg">
+            <div>
+              <!-- Zone Visuelle (SVG par défaut + support optionnel projet2.jpg) -->
+              <div id="proj-img-2" class="relative h-48 w-full bg-gradient-to-br from-slate-900 via-indigo-950/60 to-cyan-950/40 overflow-hidden flex items-center justify-center border-b border-slate-700/60">
+                <svg class="w-full h-full p-6 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="30" y="20" width="260" height="120" rx="12" fill="#0f172a" stroke="#6366f1" stroke-width="2" />
+                  <rect x="46" y="38" width="68" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+                  <rect x="126" y="38" width="68" height="84" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+                  <rect x="206" y="38" width="68" height="84" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5" />
+                  <circle cx="80" cy="66" r="14" fill="#06b6d4" fill-opacity="0.3" />
+                  <circle cx="160" cy="66" r="14" fill="#6366f1" fill-opacity="0.3" />
+                  <circle cx="240" cy="66" r="14" fill="#10b981" fill-opacity="0.3" />
+                  <rect x="56" y="94" width="48" height="8" rx="4" fill="#94a3b8" />
+                  <rect x="136" y="94" width="48" height="8" rx="4" fill="#94a3b8" />
+                  <rect x="216" y="94" width="48" height="8" rx="4" fill="#94a3b8" />
+                </svg>
+              </div>
+
+              <!-- Contenu -->
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors mb-2.5">
+                  Site E-Commerce Responsive
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                  Boutique en ligne moderne avec catalogue filtrable par catégorie, gestion dynamique du panier d'achat, calcul automatique et tunnel de commande.
+                </p>
+
+                <!-- Stack technique -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">HTML5</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Tailwind CSS</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-700/60 text-slate-200">JavaScript</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-700/60 text-slate-200">PHP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bouton Détails -->
+            <div class="px-6 pb-6">
+              <button
+                type="button"
+                onclick="openProjectModal(1)"
+                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 text-indigo-400 hover:text-white border border-slate-700 hover:border-transparent font-semibold text-sm transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Voir les détails</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 3 -->
+          <article class="group rounded-2xl bg-slate-800/70 border border-slate-700/80 hover:border-cyan-500/60 overflow-hidden transition-all flex flex-col justify-between shadow-lg">
+            <div>
+              <!-- Zone Visuelle (SVG par défaut + support optionnel projet3.jpg) -->
+              <div id="proj-img-3" class="relative h-48 w-full bg-gradient-to-br from-slate-900 via-cyan-950/50 to-indigo-950 overflow-hidden flex items-center justify-center border-b border-slate-700/60">
+                <svg class="w-full h-full p-6 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="30" y="20" width="260" height="120" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+                  <rect x="54" y="92" width="22" height="32" rx="4" fill="#06b6d4" />
+                  <rect x="90" y="70" width="22" height="54" rx="4" fill="#6366f1" />
+                  <rect x="126" y="52" width="22" height="72" rx="4" fill="#38bdf8" />
+                  <rect x="162" y="78" width="22" height="46" rx="4" fill="#818cf8" />
+                  <circle cx="235" cy="82" r="32" stroke="#06b6d4" stroke-width="8" stroke-dasharray="140 60" />
+                  <rect x="54" y="34" width="110" height="10" rx="5" fill="#334155" />
+                </svg>
+              </div>
+
+              <!-- Contenu -->
+              <div class="p-6">
+                <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2.5">
+                  Dashboard Analytique & API
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                  Tableau de bord interactif consommant une API REST pour visualiser les indicateurs de performance, graphiques dynamiques et exportation de rapports.
+                </p>
+
+                <!-- Stack technique -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Python</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">JavaScript</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-700/60 text-slate-200">API REST</span>
+                  <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-slate-700/60 text-slate-200">SQL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bouton Détails -->
+            <div class="px-6 pb-6">
+              <button
+                type="button"
+                onclick="openProjectModal(2)"
+                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-indigo-600 text-cyan-400 hover:text-white border border-slate-700 hover:border-transparent font-semibold text-sm transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Voir les détails</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SECTION GALERIE & CERTIFICATS ==================== -->
+    <section id="galerie" class="py-16 sm:py-24 border-t border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-cyan-400 font-mono text-sm font-semibold uppercase tracking-wider">Parcours & Distinctions</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Galerie & Certificats</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Carte Certificat 1 -->
+          <div class="rounded-2xl bg-slate-800/60 border border-slate-700/80 hover:border-cyan-500/50 overflow-hidden transition-all group">
+            <div id="cert-img-1" class="h-44 w-full bg-gradient-to-br from-slate-900 to-cyan-950/60 flex items-center justify-center border-b border-slate-700/60 overflow-hidden">
+              <svg class="w-full h-full p-6 group-hover:scale-105 transition-transform" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="40" y="18" width="200" height="104" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+                <circle cx="140" cy="54" r="18" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="2" />
+                <path d="M133 54L138 59L148 49" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="85" y="84" width="110" height="8" rx="4" fill="#cbd5e1" />
+                <rect x="105" y="100" width="70" height="6" rx="3" fill="#64748b" />
+              </svg>
+            </div>
+            <div class="p-5">
+              <span class="text-xs font-mono text-cyan-400">Certification Web</span>
+              <h3 class="text-lg font-bold text-white mt-1">Développement Front-End Moderne</h3>
+              <p class="text-sm text-slate-400 mt-1.5">Maîtrise du design responsive, HTML5, CSS3 et JavaScript interactif.</p>
+            </div>
+          </div>
+
+          <!-- Carte Certificat 2 -->
+          <div class="rounded-2xl bg-slate-800/60 border border-slate-700/80 hover:border-indigo-500/50 overflow-hidden transition-all group">
+            <div id="cert-img-2" class="h-44 w-full bg-gradient-to-br from-slate-900 to-indigo-950/60 flex items-center justify-center border-b border-slate-700/60 overflow-hidden">
+              <svg class="w-full h-full p-6 group-hover:scale-105 transition-transform" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="40" y="18" width="200" height="104" rx="10" fill="#0f172a" stroke="#6366f1" stroke-width="2" />
+                <circle cx="140" cy="54" r="18" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="2" />
+                <path d="M133 54L138 59L148 49" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="85" y="84" width="110" height="8" rx="4" fill="#cbd5e1" />
+                <rect x="105" y="100" width="70" height="6" rx="3" fill="#64748b" />
+              </svg>
+            </div>
+            <div class="p-5">
+              <span class="text-xs font-mono text-indigo-400">Certification Back-End</span>
+              <h3 class="text-lg font-bold text-white mt-1">Bases de Données & SQL / PHP</h3>
+              <p class="text-sm text-slate-400 mt-1.5">Conception de bases de données relationnelles Merise/UML et développement serveur.</p>
+            </div>
+          </div>
+
+          <!-- Carte Certificat 3 -->
+          <div class="rounded-2xl bg-slate-800/60 border border-slate-700/80 hover:border-cyan-500/50 overflow-hidden transition-all group">
+            <div id="cert-img-3" class="h-44 w-full bg-gradient-to-br from-slate-900 to-cyan-950/60 flex items-center justify-center border-b border-slate-700/60 overflow-hidden">
+              <svg class="w-full h-full p-6 group-hover:scale-105 transition-transform" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="40" y="18" width="200" height="104" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+                <circle cx="140" cy="54" r="18" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2" />
+                <path d="M133 54L138 59L148 49" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="85" y="84" width="110" height="8" rx="4" fill="#cbd5e1" />
+                <rect x="105" y="100" width="70" height="6" rx="3" fill="#64748b" />
+              </svg>
+            </div>
+            <div class="p-5">
+              <span class="text-xs font-mono text-emerald-400">Programmation</span>
+              <h3 class="text-lg font-bold text-white mt-1">Algorithmique & Python</h3>
+              <p class="text-sm text-slate-400 mt-1.5">Résolution de problèmes, structures de données et automatisation en Python.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SECTION CONTACT ==================== -->
+    <section id="contact" class="py-16 sm:py-24 border-t border-slate-800/70 bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-cyan-400 font-mono text-sm font-semibold uppercase tracking-wider">Restons en contact</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Me Contacter</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Informations de contact -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-800/60 border border-slate-700/80 space-y-6">
+              <h3 class="text-xl font-bold text-white">Discutons de vos projets</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Vous recherchez un stagiaire motivé en Développement Digital ou souhaitez collaborer sur un projet web ? N'hésitez pas à m'envoyer un message.
+              </p>
+
+              <div class="space-y-4">
+                <!-- Email -->
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-400 uppercase font-mono">Email</div>
+                    <a href="mailto:ilyas.elhabachi@exemple.ma" class="text-sm sm:text-base font-medium text-white hover:text-cyan-400 transition-colors">
+                      ilyas.elhabachi@exemple.ma
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Localisation -->
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-400 uppercase font-mono">Localisation</div>
+                    <div class="text-sm sm:text-base font-medium text-white">Maroc</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Réseaux sociaux -->
+              <div class="pt-4 border-t border-slate-700/60">
+                <div class="text-xs text-slate-400 uppercase font-mono mb-3">Réseaux Professionnels</div>
+                <div class="flex items-center gap-3">
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    class="w-11 h-11 rounded-xl bg-slate-900 hover:bg-cyan-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition-all"
+                  >
+                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                  </a>
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    class="w-11 h-11 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition-all"
+                  >
+                    <i class="fa-brands fa-github text-lg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire de contact interactif -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-800/60 border border-slate-700/80 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Nom complet</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="Votre nom"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Adresse Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="vous@exemple.com"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block text-sm font-medium text-slate-300 mb-2">Sujet</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  required
+                  placeholder="Proposition de stage, collaboration..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Écrivez votre message ici..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Envoyer le message</span>
+              </button>
+
+              <!-- Message de confirmation instantané -->
+              <div
+                id="form-feedback"
+                class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm flex items-center gap-3"
+              >
+                <i class="fa-solid fa-circle-check text-lg text-emerald-400"></i>
+                <span>Merci ! Votre message a bien été envoyé à El Habachi Ilyas.</span>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="py-8 border-t border-slate-800 bg-[#0b1120] text-center">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-400">
+        © 2026 <span class="text-white font-semibold">El Habachi Ilyas</span> — Développement Digital. Tous droits réservés.
+      </p>
+      <a href="#accueil" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5">
+        <span>Haut de page</span>
+        <i class="fa-solid fa-arrow-up"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALE DÉTAILS DES PROJETS ==================== -->
+  <div
+    id="project-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeProjectModal()"
+        aria-label="Fermer la fenêtre"
+        class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <span id="modal-category" class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Projet Web</span>
+      <h3 id="modal-title" class="text-2xl font-bold text-white mt-1 mb-3">Titre du projet</h3>
+      <p id="modal-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+        Description détaillée du projet.
+      </p>
+
+      <div class="mb-6">
+        <h4 class="text-xs font-mono text-slate-400 uppercase mb-2">Fonctionnalités clés :</h4>
+        <ul id="modal-features" class="space-y-2 text-sm text-slate-200"></ul>
+      </div>
+
+      <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+
+      <button
+        type="button"
+        onclick="closeProjectModal()"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
+      >
+        Fermer l'aperçu
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS JAVASCRIPT ==================== -->
+  <script>
+    // 1. Gestion du menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      });
+    });
+
+    // 2. Données et modale interactive des projets
+    const projectsData = [
+      {
+        category: 'Full-Stack Web',
+        title: 'Application Web de Gestion Scolaire',
+        description:
+          'Application conçue pour digitaliser l’administration d’un établissement scolaire. Elle centralise les dossiers des étudiants, le suivi quotidien des absences et le calcul automatique des moyennes.',
+        features: [
+          'Authentification sécurisée par rôles (Administrateur, Enseignant, Étudiant)',
+          'Gestion CRUD complète des filières, modules et évaluations',
+          'Génération automatique des relevés de notes et statistiques',
+        ],
+        tags: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'Merise'],
+      },
+      {
+        category: 'E-Commerce & UI/UX',
+        title: 'Site E-Commerce Responsive',
+        description:
+          'Boutique en ligne pensée mobile-first offrant une expérience de navigation fluide, un filtrage instantané des produits et un panier persistant.',
+        features: [
+          'Catalogue dynamique avec recherche et filtres par prix et catégorie',
+          'Panier interactif avec mise à jour des quantités en temps réel',
+          'Interface d’administration pour la gestion des stocks et commandes',
+        ],
+        tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'PHP', 'MySQL'],
+      },
+      {
+        category: 'Data & API REST',
+        title: 'Dashboard Analytique & API',
+        description:
+          'Interface de visualisation de données connectée à une API REST permettant de suivre l’évolution des indicateurs clés de performance en temps réel.',
+        features: [
+          'Consommation asynchrone d’API REST (Fetch / JSON)',
+          'Graphiques interactifs et filtres temporels dynamiques',
+          'Architecture modulaire et exportation des données',
+        ],
+        tags: ['Python', 'JavaScript', 'API REST', 'SQL', 'Tailwind CSS'],
+      },
+    ];
+
+    const modal = document.getElementById('project-modal');
+    const modalCategory = document.getElementById('modal-category');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalFeatures = document.getElementById('modal-features');
+    const modalTags = document.getElementById('modal-tags');
+
+    function openProjectModal(index) {
+      const project = projectsData[index];
+      if (!project) return;
+
+      modalCategory.textContent = project.category;
+      modalTitle.textContent = project.title;
+      modalDesc.textContent = project.description;
+
+      modalFeatures.innerHTML = project.features
+        .map(
+          (feat) =>
+            `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>${feat}</span></li>`
+        )
+        .join('');
+
+      modalTags.innerHTML = project.tags
+        .map(
+          (tag) =>
+            `<span class="px-3 py-1 text-xs font-mono rounded-lg bg-slate-800 text-cyan-300 border border-slate-700">${tag}</span>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+    }
+
+    // Fermer la modale en cliquant en dehors ou avec Échap
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // 3. Chargement automatique des images locales optionnelles (projets & certificats) si présentes dans le dossier
+    function tryLoadOptionalImage(src, containerId, altText) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const img = new Image();
+      img.onload = function () {
+        container.innerHTML = '';
+        img.alt = altText;
+        img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+        container.appendChild(img);
+      };
+      img.src = src;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      tryLoadOptionalImage('projet1.jpg', 'proj-img-1', 'Application Web de Gestion Scolaire');
+      tryLoadOptionalImage('projet2.jpg', 'proj-img-2', 'Site E-Commerce Responsive');
+      tryLoadOptionalImage('projet3.jpg', 'proj-img-3', 'Dashboard Analytique & API');
+      tryLoadOptionalImage('certif1.jpg', 'cert-img-1', 'Certificat Développement Front-End');
+      tryLoadOptionalImage('certif2.jpg', 'cert-img-2', 'Certificat Bases de Données & SQL');
+      tryLoadOptionalImage('certif3.jpg', 'cert-img-3', 'Certificat Algorithmique & Python');
+    });
+
+    // 4. Formulaire de contact interactif avec confirmation instantanée
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      contactForm.reset();
+
+      setTimeout(() => {
+        formFeedback.classList.add('hidden');
+      }, 6000);
+    });
+  </script>
+</body>
+</html>
